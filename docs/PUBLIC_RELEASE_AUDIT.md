@@ -9,6 +9,8 @@ Of the 528 AOI cells, 9 exceeded P90 in six years, 22 in exactly five, and 31 in
 
 Replaced file: `data/rasters/ARTICLE4_FINAL_HOTSPOT_PERSISTENCE_NO2_AOI_KRYVYI_RIH_2019_2024_R02.tif`. Use the checksum shipped with the corresponding version to distinguish the old and corrected GeoTIFFs with the same filename.
 
+The [NO2 P90 validation files](../validation/no2_p90/README.md) contain the diagnostic cell table and multiband GeoTIFF used in this check. These files are audit evidence, not replacements for the two-band scientific publication product. The directory README describes how to recheck the results without access to the Earth Engine assets.
+
 ## Purpose
 
 This document records the public-release, integrity, and reproducibility considerations for the Kryvyi Rih Sentinel-5P scientific workflow and its publication-supporting package.

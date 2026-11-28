@@ -6,6 +6,9 @@ The files in this directory document independent checks performed without modify
 
 ## Archived validation records
 
+- [`no2_p90/`](no2_p90/README.md)  
+  Cell-level CSV and multiband diagnostic GeoTIFF supporting the `v1.1.3` correction of the NO2 P90 persistence raster. This supplement allows the six-year sums to be checked independently of the Earth Engine assets.
+
 - `sentinel5p_processor_version_audit_summary.txt`  
   Summary of the Sentinel-5P OFFL source-metadata audit for NO2, CO, and SO2 over 2019-2024, including processor, algorithm, and HARP version provenance.
 

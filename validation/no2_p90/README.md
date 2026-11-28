@@ -14,4 +14,3 @@ These files document the check behind the v1.1.3 correction. The diagnostic expo
 3. Use the CSV cell centre coordinates (`longitude`, `latitude`), or zero-based pixel column and row from the integer parts of `grid_x` and `grid_y` on the shared grid, to locate each cell in the diagnostic raster. Bands 1 and 2 are `hotspot_occurrence_count` and `hotspot_persistence_fraction`. They match the corresponding bands of the [two-band publication raster](../../data/rasters/ARTICLE4_FINAL_HOTSPOT_PERSISTENCE_NO2_AOI_KRYVYI_RIH_2019_2024_R02.tif). The raster footprint is not the AOI counting mask: the AOI denominator is the 528 CSV rows, not the 698 finite pixels in the exported footprint.
 
 These checks reproduce the persistence counts from the archived annual binary layers. They do not recalculate the annual P90 thresholds from satellite observations.
-

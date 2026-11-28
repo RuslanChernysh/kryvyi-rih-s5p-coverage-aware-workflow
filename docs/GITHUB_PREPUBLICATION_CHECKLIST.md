@@ -1,14 +1,14 @@
-# GitHub pre-release audit checklist
+# GitHub pre-release audit checklist for v1.1.1
 
 ## Scope
 
-This checklist documents the completed pre-release quality-control and archival status of the publication-supporting reproducibility package for the Kryvyi Rih Sentinel-5P study.
+This historical checklist records the quality-control and archival status of `v1.1.1` for the Kryvyi Rih Sentinel-5P study. For the `v1.1.3` NO2 persistence correction, see [the public-release audit](PUBLIC_RELEASE_AUDIT.md).
 
 Release history:
 
 - initial archived release: `v1.0.0` — DOI `10.5281/zenodo.22071247`;
 - expanded reproducibility release: `v1.1.0` — DOI `10.5281/zenodo.22533826`;
-- current corrective reproducibility release: `v1.1.1` — DOI `10.5281/zenodo.22534101`.
+- corrective reproducibility release covered by this checklist: `v1.1.1` — DOI `10.5281/zenodo.22534101`.
 
 GitHub release `v1.1.1` and its corresponding Zenodo record were successfully published.
 
@@ -131,7 +131,7 @@ The asset path is a scientific provenance identifier, not an authentication cred
 
 ## Citation and archival status
 
-The current archived corrective release is `v1.1.1`:
+The archived corrective release covered by this checklist is `v1.1.1`:
 
 https://doi.org/10.5281/zenodo.22534101
 

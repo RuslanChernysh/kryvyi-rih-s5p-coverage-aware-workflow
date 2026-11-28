@@ -1,7 +1,13 @@
 # Public-release audit
-## v1.1.2 integrity-only patch
+## NO2 persistence raster correction in v1.1.3
 
-This release corrects the publication-package filename and SHA256 checksum-manifest integrity issues identified in v1.1.1. No Google Earth Engine processing, numerical table, scientific GeoTIFF, RGB product, figure-supporting data, or scientific conclusion changed.
+The count band of the NO2 persistence raster in `v1.1.2` was identical to the sum of the binary P90 exceedance layers for 2020–2023 at all 698 finite cells. It omitted the 2019 and 2024 contributions, while the fraction band still divided by six. The affected file differed from the verified six-year count in 71 of the 528 AOI analysis cells. The step at which the inconsistent raster entered the archive was not established.
+
+The replacement was derived from six stored Stage-2C annual layers (2019–2024) on their common EPSG:4326 grid, without resampling during the two-band extraction. The stored annual masks used the strict `>` comparison with each year's P90. On the 528-cell AOI analysis set, the exported numerical bands were checked against the diagnostic cell table; the count band matched exactly and the fraction differed only by Float32 rounding. The full raster contains 698 finite cells across the exported footprint; it is not the AOI analysis denominator. The replacement preserves the raster grid and validity footprint. The count and fraction bands also match the historical six-year R01 export.
+
+Of the 528 AOI cells, 9 exceeded P90 in six years, 22 in exactly five, and 31 in at least five. All 9 six-year exceedances remained after restricting to the 466 cells with 12 valid months in every year. The published workflow code, other scientific files, and reported results were not changed.
+
+Replaced file: `data/rasters/ARTICLE4_FINAL_HOTSPOT_PERSISTENCE_NO2_AOI_KRYVYI_RIH_2019_2024_R02.tif`. Use the checksum shipped with the corresponding version to distinguish the old and corrected GeoTIFFs with the same filename.
 
 ## Purpose
 
@@ -12,7 +18,8 @@ Release history:
 - `v1.0.0` — initial archived release, DOI `10.5281/zenodo.22071247`;
 - `v1.1.0` — expanded reproducibility release, DOI `10.5281/zenodo.22533826`;
 - `v1.1.1` — corrective reproducibility release, DOI `10.5281/zenodo.22534101`.
-- `v1.1.2` — integrity-only corrective release, DOI `10.5281/zenodo.22917199`.
+- `v1.1.2` — packaging integrity correction, DOI `10.5281/zenodo.22917199`;
+- `v1.1.3` — NO2 persistence raster correction, with version-specific archival details on the [GitHub release page](https://github.com/RuslanChernysh/kryvyi-rih-s5p-coverage-aware-workflow/releases/tag/v1.1.3).
 
 Release `v1.1.1` corrected AOI sample-count provenance, refreshed the publication outputs, expanded validation documentation, and clarified scientific raster export provenance.
 
@@ -56,7 +63,7 @@ These scripts document methodological assumptions and robustness. They do not re
 The completed audits support the following conclusions:
 
 1. The standalone unweighted AOI raster-cell count is 528 for the applicable approximately 0.01-degree grid.
-2. The historical value 698 arose from a combined mean-and-count reduction and must not be interpreted as the number of valid raster cells.
+2. The historical combined mean-and-count reduction returned 698, not the standalone AOI count. Separately, 698 is the number of finite cells in the corrected NO2 persistence GeoTIFF footprint when counted directly; it does not change the 528-cell analysis set.
 3. The complete Stage-2A sensitivity-audit collection contains 216 pollutant-month rows with no duplicate pollutant-month keys.
 4. Eighteen recurrent SO₂ monthly AOI results were unavailable because the native Earth Engine L3 mask left zero valid AOI pixels, not because source collection records or Stage-2A rows were absent.
 5. Missing SO₂ results remain NA/null and are not silently interpolated or converted to zero.
@@ -156,7 +163,7 @@ DOI `10.5281/zenodo.22533826` identifies archived release `v1.1.0`.
 
 Release `v1.1.1` was archived under DOI `10.5281/zenodo.22534101`.
 
-Release `v1.1.2` is the current archived integrity-only corrective package, published under DOI `10.5281/zenodo.22917199`. It corrects the publication-package filename and SHA256 checksum-manifest integrity issue identified in `v1.1.1`; it does not modify Google Earth Engine processing, scientific code, R02 numerical tables, scientific GeoTIFFs, RGB products, figure-supporting data, results, or conclusions.
+Release `v1.1.2` was archived under DOI `10.5281/zenodo.22917199` as a packaging integrity correction. Use the corrected NO2 persistence GeoTIFF in `v1.1.3` for six-year persistence analysis. Do not edit already archived files or move published tags to a different commit.
 
 For a future scientific-output release:
 
@@ -178,18 +185,8 @@ After Zenodo published the `v1.1.2` record:
 - the root README DOI badge and archived-release wording on `main` were updated;
 - the verified DOI and release date were added to `CITATION.cff`;
 - the Zenodo version DOI is `10.5281/zenodo.22917199`;
-- the manuscript Data and Code Availability statement should be updated before the next submission or revision;
 - the files contained in the already archived Git tag must not be changed retrospectively without creating a subsequent version.
 
-## Current status
+## Checks for this release
 
-The scientific Master, audit scripts, validation records, metadata, publication-supporting tables, scientific GeoTIFFs, publication-rendered RGB products, and repository documentation are archived in GitHub release `v1.1.2`.
-
-The corresponding Zenodo record was published successfully:
-
-https://doi.org/10.5281/zenodo.22917199
-
-Release `v1.1.2` is the current archived integrity-only corrective package. It corrects the publication-package filename and SHA256 checksum-manifest integrity issue and does not re-run, replace, or alter the scientific workflow outputs.
-
-Release `v1.1.1` is the current archived corrective reproducibility package.
-Release `v1.1.2` is an integrity-only package correction in preparation; it does not re-run or replace the scientific workflow outputs.
+Verify the archived ZIP against the tagged GitHub snapshot and its `SHA256SUMS.txt`. Verify the Zenodo version, version-specific DOI, and rights metadata against the tagged release before updating the manuscript citation.

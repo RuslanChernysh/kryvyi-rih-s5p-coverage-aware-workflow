@@ -89,7 +89,7 @@ The release uses different version identifiers for different processing and publ
 
 The final version relationships are:
 
-- software release: `v1.1.1`;
+- release in which these manifests were generated: `v1.1.1`;
 - Master script: `ARTICLE4_MASTER_MONITORING_SYSTEM_V1_1_1_CORRECTIVE_RELEASE`;
 - verified Stage-1 engine: `ARTICLE4_MULTIPOLLUTANT_ENGINE_V4_1_STAGE1_VERIFIED_R04`;
 - Stage-2A monthly AOI materializations: `ARTICLE4_STAGE2A_YEAR_MATERIALIZATION_R03_CORRECTIVE`;
@@ -175,7 +175,7 @@ Repository-level cryptographic checksums are provided in:
 
 `../../SHA256SUMS.txt`
 
-The checksum file must correspond to the finalized `v1.1.1` repository contents.
+Use the checksum file from the exact release being verified. The `v1.1.3` correction replaces the numerical file identified by `HOTSPOT_PERSISTENCE_NO2_2019_2024` without changing its path or the historical manifest identifiers (including `FIG_4`). See the [public-release audit](../../docs/PUBLIC_RELEASE_AUDIT.md) for provenance of the replacement.
 
 ## Rights and reuse
 

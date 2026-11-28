@@ -20,7 +20,7 @@ v1.0.0 — 10.5281/zenodo.22071247
 Preceding archived release:
 v1.1.0 — 10.5281/zenodo.22533826
 
-Current archived corrective release:
+Archived corrective release covered by this decision record:
 v1.1.1 — 10.5281/zenodo.22534101
 
 Version relationships
@@ -201,4 +201,4 @@ GitHub release v1.1.1 and its corresponding Zenodo record were successfully publ
 Version-specific DOI:
 10.5281/zenodo.22534101
 
-Release v1.1.1 is the current archived corrective reproducibility package.
+Release v1.1.1 is the archived corrective reproducibility package covered by this historical record. The v1.1.3 NO2 persistence raster correction is documented in docs/PUBLIC_RELEASE_AUDIT.md.

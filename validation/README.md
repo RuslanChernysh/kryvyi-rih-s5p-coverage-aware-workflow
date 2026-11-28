@@ -25,7 +25,7 @@ The files in this directory document independent checks performed without modify
   Summary of the endpoint annual, change, and hotspot-persistence spatial-support provenance audit for NO2 and CO, including the verified 528-cell support and the documented persistence-projection note.
 
 - `sentinel5p_aoi_reduction_sample_count_diagnostic_summary.txt`  
-  Diagnostic explanation of the historical 698-versus-528 discrepancy, confirming that 528 is the standalone unweighted AOI raster-cell count and that 698 must not be interpreted as the number of valid raster cells.
+  Diagnostic explanation of the historical 698-versus-528 discrepancy. The standalone unweighted AOI count is 528. A direct count of finite cells across the corrected NO2 persistence raster footprint is a separate measurement; see the [public-release audit](../docs/PUBLIC_RELEASE_AUDIT.md).
 
 - `critical_audit_decision_summary.txt`  
   Consolidated record of methodological decisions derived from the critical post-release audits and their implications for interpretation and reporting.

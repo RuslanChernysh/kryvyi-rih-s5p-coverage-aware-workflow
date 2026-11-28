@@ -1,12 +1,10 @@
 # Coverage-aware Sentinel-5P workflow for Kryvyi Rih
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22917199.svg)](https://doi.org/10.5281/zenodo.22917199)
+## Release v1.1.3
 
-The current archived and citable software release is `v1.1.2`:
+This release replaces one numerical GeoTIFF: the NO₂ P90 exceedance-persistence product for 2019–2024. The count band in the `v1.1.2` archive omitted contributions from 2019 and 2024, while its fraction band was calculated using six years as the denominator. The replacement was verified against all six annual layers: among 528 study-area cells, 9 exceeded their annual P90 in all six years and 31 did so in at least five (22 in exactly five). The workflow code, other scientific products, and reported results are unchanged. See the [public-release audit](docs/PUBLIC_RELEASE_AUDIT.md) for the verification details.
 
-https://doi.org/10.5281/zenodo.22917199
-
-Release `v1.1.2` is an integrity-only corrective packaging release. It corrects the publication-package filename and SHA256 checksum-manifest integrity issue identified in `v1.1.1`. No Google Earth Engine processing, scientific code, `R02` numerical tables, scientific GeoTIFFs, RGB products, figure-supporting data, results, or conclusions changed.
+The preceding release `v1.1.2` was a packaging correction and remains available at https://doi.org/10.5281/zenodo.22917199. Use `v1.1.3` for the corrected NO₂ persistence raster.
 
 The preceding corrective reproducibility release `v1.1.1` remains available at:
 
@@ -28,14 +26,14 @@ The workflow does **not** convert satellite vertical columns to regulatory near-
 
 ## Scientific corrective-release scope (v1.1.1)
 
-The scientific corrections listed below were introduced in archived release `v1.1.1` and are preserved unchanged in `v1.1.2`. The `v1.1.2` integrity-only patch does not alter the verified scientific processing architecture or publication outputs.
+The scientific processing corrections listed below were introduced in archived release `v1.1.1`. The processing architecture is unchanged in `v1.1.3`; the only scientific file replaced in this release is the NO₂ persistence raster described above.
 
 - Stage-2A monthly AOI materializations use corrective version `R03`;
 - Stage-2B publication tables use corrective version `R03`;
 - verified Stage-2C scientific annual assets remain version `R01`;
 - final Stage-2D publication exports use corrective version `R02`;
 - the verified standalone unweighted AOI raster-cell count is 528 for the applicable approximately 0.01-degree grid;
-- the historical value 698 originated from a combined mean-and-count reduction and must not be interpreted as the number of valid raster cells;
+- the historical combined mean-and-count reduction returned 698, which is not the standalone within-AOI count; the corrected NO₂ persistence GeoTIFF independently contains 698 finite raster cells in its exported footprint, of which 528 belong to the AOI analysis set;
 - SO₂ missing months remain missing and are not silently interpolated or converted to zero;
 - the predefined 7000 m SO₂ AOI reduction scale was evaluated through sensitivity analysis and was not selected as an optimal scale;
 - final scientific GeoTIFF exports preserve the verified source-grid CRS and affine transform;
@@ -134,7 +132,7 @@ SHA256SUMS.txt
 
 The final version relationships are:
 
-- current archived software release: `v1.1.2` (integrity-only patch; the scientific processing identifiers below remain those verified for `v1.1.1`);
+- software package version: `v1.1.3` (NO₂ persistence raster correction; the scientific processing identifiers below remain those verified for `v1.1.1`);
 - Master script: `ARTICLE4_MASTER_MONITORING_SYSTEM_V1_1_1_CORRECTIVE_RELEASE`;
 - verified Stage-1 engine: `ARTICLE4_MULTIPOLLUTANT_ENGINE_V4_1_STAGE1_VERIFIED_R04`;
 - Stage-2A monthly AOI materializations: `ARTICLE4_STAGE2A_YEAR_MATERIALIZATION_R03_CORRECTIVE`;
@@ -203,7 +201,7 @@ Endpoint differences and spatial hotspot persistence describe patterns within th
 
 Archived release files are accompanied by cryptographic checksums in `SHA256SUMS.txt`.
 
-For archived release `v1.1.2`, the checksum manifest was regenerated only after the finalized package files were present. The ZIP published through Zenodo was independently verified against this manifest with zero checksum failures.
+Use the `SHA256SUMS.txt` included with the exact release being checked, not a copy from another tag or branch.
 
 ## Rights and reuse
 
@@ -217,13 +215,4 @@ See `RIGHTS.md` for the complete rights and reuse policy.
 
 ## Citation
 
-Cite the current archived software release as:
-
-Chernysh, R. V. (2026). *Coverage-aware Sentinel-5P workflow for atmospheric monitoring in Kryvyi Rih* (Version v1.1.2) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.22917199
-
-The version-specific DOI above identifies the exact archived `v1.1.2` release.
-
-For a DOI that always resolves to the latest Zenodo version, use:
-
-https://doi.org/10.5281/zenodo.22071246
-After the `v1.1.1` Zenodo record is published, the DOI badge, archived-release status, citation text, and `CITATION.cff` should be updated to the new version-specific DOI.
+Cite version `v1.1.3` using the version-specific Zenodo DOI linked from the [GitHub release page](https://github.com/RuslanChernysh/kryvyi-rih-s5p-coverage-aware-workflow/releases/tag/v1.1.3). The [concept DOI](https://doi.org/10.5281/zenodo.22071246) identifies the release series, not this particular software snapshot.
